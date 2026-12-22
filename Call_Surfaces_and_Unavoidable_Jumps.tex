@@ -1,0 +1,496 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+
+\newcommand{\MS}{\mathsf S}
+\newcommand{\MG}{\mathsf G}
+\newcommand{\cM}{\mathsf M}
+\newcommand{\cB}{\mathsf B}
+\newcommand{\cQ}{\mathsf Q}
+\newcommand{\cJ}{\mathsf J}
+\newcommand{\Sp}{\mathsf E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\low}{X^\star}
+\newcommand{\Del}{\Delta}
+\newcommand{\one}[1]{\ind_{\{#1\}}}
+\hypersetup{pdfauthor={Zhouding Liu},pdftitle={Call surfaces and unavoidable jumps}}
+\title[Call surfaces and unavoidable jumps]{Call surfaces and unavoidable jumps}
+\author{Zhouding Liu}
+\date{December 22, 2026. Preliminary Research Draft --- Version 1.0}
+\subjclass[2020]{Primary 91G20, 60G44. Secondary 60J60, 60J75}
+\keywords{Call surface, martingale marginals, jump variation, local volatility, quadratic variation, almost-continuous diffusion}
+\begin{document}
+\begin{abstract}
+Given all one-dimensional marginals of an integrable martingale, how much of its variation must come from jumps? For a weakly continuous family increasing in convex order, the least expected sum of squared jumps is the mass of the measure $2\,\mathrm d_t C(t,k)\,\mathrm dk$ on the gaps of the contemporaneous marginal supports, where $C$ denotes the call surface. Weighting by the gap width to the power $p-2$ gives the least expected sum of $p$th powers for every $p>2$. Lowther's almost-continuous diffusion attains all the bounds. This gives an exact test for continuous calibration. We also decompose the measure relative to time times the marginal law. Its singular part measures the least combined cost of jumps and singular continuous quadratic variation. In particular we obtain a local volatility criterion without densities, strict positivity or second moments. Under a second moment bound, with positive continuous marginal densities and a local variance bound of quadratic growth, we characterize which continuous variance rates can coexist with jumps. The part of the calendar spread density left to jumps must admit a lower semicontinuous version in strike. This condition is also sufficient.
+\end{abstract}
+\maketitle
+
+\section{What a call surface determines}
+
+A call can become more expensive as maturity increases even when the underlying assigns no probability to a neighborhood of the strike. If this happens while the neighborhood is empty, a continuous price cannot account for the increase. The neighborhood may disappear and reappear, and the increase may be carried by a set of dates of zero length. We give a measure test that includes these dates. It yields the smallest possible expected jump variation and distinguishes jumps from continuous motion on a singular clock.
+
+We work in discounted units on $[0,T]$, $0<T<\infty$. Let $(\mu_t)$ be a weakly continuous family of probability measures on $\R$ with finite first moments, increasing in convex order. Thus the mean is constant and the call prices
+\begin{equation}\label{eq:C}
+ C(t,k)=\int (x-k)^+\,\mu_t(\dd x)
+\end{equation}
+are nondecreasing in $t$. Conversely, a full call surface with these properties of its implied marginals is the input to our results. The second distributional derivative in strike recovers $\mu_t$. If the spot is known, $\mu_0$ is a point mass. Nonnegative marginals give nonnegative paths by right continuity. No assumption about the shape of the supports is imposed.
+
+Write $\calA$ for the class of all c\`adl\`ag martingales $X$ on arbitrary filtered spaces with $\Law(X_t)=\mu_t$ at every date. We use calibration in this sense. For each $t$ let $S_t=\supp\mu_t$, and set
+\[
+ \Sp=(0,T]\times\R,\qquad
+ \MS=\{(t,k)\in\Sp:k\in S_t\},\qquad
+ \MG=\Sp\setminus\MS .
+\]
+At a point of a bounded component of $\R\setminus S_t$ write $l(t,k),r(t,k)$ for its endpoints and $g(t,k)=r(t,k)-l(t,k)$ for its width. Set $g=0$ elsewhere. Define two measures on $\Sp$ by
+\begin{equation}\label{eq:M}
+ \cM(\dd t,\dd k)=2\,\dd_t C(t,k)\dd k,\qquad
+ \cB(\dd t,\dd k)=\mu_t(\dd k)\dd t .
+\end{equation}
+In particular, for a Borel strike set $I$,
+\[
+ \cM((s,t]\times I)=2\int_I [C(t,k)-C(s,k)]\dd k.
+\]
+We call $\cM$ the calendar spread measure, with the factor two chosen so that its total mass equals the increase in the second moment when this is finite.
+
+\begin{theorem}\label{th:jump}
+There is a single calibrated martingale $\low$ such that for every nonnegative, nondecreasing Borel $b:(0,\infty)\to[0,\infty)$,
+\begin{equation}\label{eq:cost}
+ \min_{X\in\calA}\E\sum_{0<t\le T:\,\Del X_t\ne0}
+          |\Del X_t|^2 b(|\Del X_t|)
+   =\int_{\MG} b(g(t,k))\,\cM(\dd t,\dd k),
+\end{equation}
+and $\low$ attains the minimum. Unbounded gaps have $\cM$-measure zero and may be omitted. In particular,
+\begin{equation}\label{eq:criterion}
+ \min_{X\in\calA}\E\sum_{0<t\le T}|\Del X_t|^2=\cM(\MG).
+\end{equation}
+A continuous calibration exists if and only if $\cM(\MG)=0$. Whenever one exists, one can be chosen strong Markov.
+\end{theorem}
+
+The choice $b(u)=u^{p-2}$ gives the $p$th power formula for $p\ge2$. A bounded test of the form $b(u)=\ind_{(a,\infty)}(u)$ gives the least expected squared variation in jumps larger than $a$, simultaneously for all $a>0$. All identities allow infinite costs. If the original family is not weakly continuous, a continuous calibration is impossible already by continuity in probability.
+
+
+For $X\in\calA$ write $A=[X]^c$ for the continuous part of its quadratic variation. Decompose pathwise
+\begin{equation}\label{eq:clockdec}
+ \dd A_t=v_t\dd t+\dd A^\perp_t,\qquad \dd A^\perp\perp\dd t .
+\end{equation}
+Here $A^\perp_0=0$. The density can be chosen by backward differentiation, with zero on failure of a finite limit. Decompose the deterministic measure in \eqref{eq:M} as
+\begin{equation}\label{eq:split}
+ \cM=a\,\cB+\cM^\perp,\qquad \cM^\perp\perp\cB ,
+\end{equation}
+with a finite nonnegative Borel version of $a$.
+
+\begin{theorem}\label{th:clock}
+The optimizer of Theorem~\ref{th:jump} may be chosen so that
+\begin{align}
+ \E\sum_{0<t\le T}|\Del \low_t|^2 &= \cM(\MG),\nonumber\\
+ \E A^{\star,\perp}_T &= \cM^\perp(\MS),\qquad
+ v^\star_t=a(t,\low_t)\quad\dd t\otimes\Pp\text{-a.e.}\label{eq:splitstar}
+\end{align}
+It attains the joint minimum
+\begin{equation}\label{eq:joint}
+ \min_{X\in\calA}\E\left[A^\perp_T+\sum_{0<t\le T}|\Del X_t|^2\right]
+   =\cM^\perp(\Sp).
+\end{equation}
+A continuous calibrated martingale with absolutely continuous quadratic variation exists if and only if $\cM\ll\cB$. Under this condition one can take a strong Markov martingale solving
+\begin{equation}\label{eq:dupire}
+ \dd X_t=\sqrt{a(t,X_t)}\,\dd W_t
+\end{equation}
+in the weak sense. Any calibrated solution with a Borel state-dependent variance rate must use the same rate $\cB$-almost everywhere.
+\end{theorem}
+
+The first two expectations are jointly attainable. The lower bound in \eqref{eq:joint} concerns the sum of the two costs whenever jumps are permitted. There are three mutually singular parts of the call measure in the chosen model. The restriction to $\MG$ accounts for jumps, the singular restriction to $\MS$ accounts for continuous variation carried by a null set of dates, and the density $a$ on $\MS$ accounts for ordinary instantaneous variance. The null set of dates can depend on the path.
+
+\subsection*{Relation to earlier work}
+Continuous calibration, identification in the presence of jumps and the regularity required by the Dupire formula appear as D1, D4 and D5 in the MathFinLib survey \cite{MF}. Kellerer's marginal problem and the passage from Markov martingales to diffusions are reviewed by Beiglb\"ock, Pammer and Schachermayer \cite{BPS}. We use Lowther's existence theorem \cite{LF}, the characterization of the jumps of almost-continuous martingales and the preservation of Lipschitz constants in \cite{LP}. These are the key existence and structural inputs. Our first step is to identify a restriction of the call measure that every model must pay for through jumps. Lowther's martingale pays exactly this amount.
+
+For smooth prices, \eqref{eq:dupire} is the absolute price form of Dupire's local volatility formula \cite{D}. In the absolutely continuous case an alternative route to constructing a continuous local martingale is the superposition principle for Fokker--Planck equations \cite{BRS}. Indeed the weak forward equation follows by twice differentiating \eqref{eq:M} in strike, and $\int(1+k^2)^{-1}\cM(\dd t,\dd k)<\infty$ since $C(T,k)-C(0,k)$ is bounded. We prove the decomposition for the same martingale that minimizes jump costs, including when absolute continuity fails. The main point is to pass from a measure averaged over paths to a statement about the clock on individual paths. Section~\ref{sec:clock} does so by observing the process at inverse clock times.
+
+\section{What a jump contributes to the surface}\label{sec:identity}
+
+\subsection{Preliminaries}
+Convex order bounds $\int(|x|-R)^+\mu_t(\dd x)$ by the corresponding terminal integral. Thus the family has uniformly integrable first moments. Weak continuity gives continuity of $C$ in time and the uniform strike Lipschitz bound gives joint continuity. The Stieltjes measures $\dd_t C(t,k)$ form a Borel kernel in $k$ by testing on intervals. The measure $\cM$ is finite on bounded strike bands. The graph $\MS$ is Borel, since membership is equivalent to $\mu_t((k-1/n,k+1/n))>0$ for all positive integers $n$. On $\MG$, the distances to the support on either side are Borel, obtained by taking the suprema of rational distances over which the respective open intervals have zero mass. Infinite distances specify the unbounded gaps.
+
+Every $X\in\calA$ is closed by $X_T$ and has no fixed jumps. Indeed, $X_{t-}$ has law $\mu_t$ by weak continuity, and $X_{t-}=\E[X_t\mid\cF_{t-}]$. Equality in conditional Jensen for the strictly convex function $\sqrt{1+x^2}$ gives $X_t=X_{t-}$ almost surely for this $t$. In particular $X$ is continuous in probability.
+
+\begin{lemma}\label{lem:supp}
+Almost surely, simultaneously at all $0<t\le T$,
+\[
+ X_t\in S_t,\qquad X_{t-}\in S_t .
+\]
+\end{lemma}
+
+\begin{proof}
+For an open interval $I$ with rational endpoints put $D_I=\{t:\mu_t(I)=0\}$. This set is closed by weak continuity. Choose a countable dense subset, adjoining all left- or right-isolated points of $D_I$ and any endpoints of the time domain belonging to $D_I$. There are at most countably many such one-sided isolated points by the disjoint intervals of the complement. At these selected dates the process avoids $I$ and has no fixed jumps, simultaneously almost surely. At all other dates of $D_I$ take limits along the selected dates from the right and from the left, using closedness of $I^c$. Intersect over the countably many $I$.
+\end{proof}
+
+
+\subsection{A measure identity}
+For $x,y,k\in\R$ set
+\[
+ j(x,y;k)=2|y-k|\ind_{\{x\wedge y<k<x\vee y\}} .
+\]
+This triangular density integrates to $(y-x)^2$. For nonnegative Borel tests $\phi$ on $\Sp$ define
+\begin{align*}
+ \cQ_X(\phi)&=\E\int_0^T\phi(t,X_t)\dd A_t,\\
+ \cJ_X(\phi)&=\E\sum_{0<t\le T:\,\Del X_t\ne0}
+          \int_\R \phi(t,k)j(X_{t-},X_t;k)\dd k .
+\end{align*}
+
+\begin{proposition}\label{prop:balance}
+As locally finite measures,
+\begin{equation}\label{eq:balance}
+ \cM=\cQ_X+\cJ_X,\qquad \cQ_X(\MG)=0,\qquad X\in\calA .
+\end{equation}
+In particular $\cJ_X\res\MG=\cM\res\MG$ for every calibration, and unbounded gaps have zero $\cM$-mass.
+\end{proposition}
+
+\begin{proof}
+For a continuous nonnegative $\psi$ of compact support put
+\[
+ f(x)=2\int_\R(x-k)^+\psi(k)\dd k.
+\]
+Then $f$ is convex, $C^2$ and Lipschitz, and
+\[
+ f(y)-f(x)-f'(x)(y-x)=\int_\R j(x,y;k)\psi(k)\dd k.
+\]
+It\^o's formula gives the increasing terms $\int\psi(X_t)\dd A_t$ and the sum of these remainders. To take expectations localize the stochastic integral of the bounded derivative against $X$. The stopped $f(X)$ are uniformly integrable by linear growth and closure of $X$ by $X_T$. The increasing terms pass by monotone convergence, first up to a fixed date and then by subtraction on $(s,t]$. One may extend the process constantly after $T$ for the localization. The expected increment of $f(X)$ over $(s,t]$ is
+\[
+ 2\int_\R[C(t,k)-C(s,k)]\psi(k)\dd k .
+\]
+These tests identify the measures and give local finiteness, since $\psi$ can dominate any prescribed bounded strike band. Lemma~\ref{lem:supp} locates $\cQ_X$ on $\MS$, and a segment with both endpoints in $S_t$ cannot meet an unbounded gap.
+\end{proof}
+
+\section{The smallest possible jump costs}\label{sec:jumps}
+
+Extend the marginal curve constantly beyond $T$. Its calls satisfy the hypotheses of Lowther \cite[Theorem 1.3]{LF}, so we can take $\low$ to be his almost-continuous diffusion martingale. It is strong Markov and may have jumps. By \cite[Lemma 1.3]{LP}, almost surely the open segment between the two endpoints of each jump is disjoint from $S_t$ at the jump date $t$. Lemma~\ref{lem:supp} puts the endpoints in $S_t$. The open segment is therefore exactly one bounded gap. In particular
+\begin{equation}\label{eq:star}
+ \cJ_{\low}=\cM\res\MG,\qquad
+ \cQ_{\low}=\cM\res\MS .
+\end{equation}
+Thus $\low$ maximizes expected continuous quadratic variation as a measure of time and state, meaning $\cQ_X\le\cQ_{\low}$ for all $X\in\calA$.
+
+\begin{proof}[Proof of Theorem~\ref{th:jump}]
+For an arbitrary calibration a jump from $x$ to $y$ at time $t$ must cross every gap it meets in full. Extend $b(g)$ by zero off bounded gaps. Since $b$ is nondecreasing,
+\[
+ \int_{\R\setminus S_t} b(g(t,k))j(x,y;k)\dd k
+ \le b(|y-x|)|y-x|^2 .
+\]
+Sum and take expectations. Proposition~\ref{prop:balance} identifies the resulting lower bound with the right side of \eqref{eq:cost}. For $\low$ the width equals the jump size along the entire open segment, so there is equality for each jump. Taking $b=1$ proves \eqref{eq:criterion}. A zero expected sum of squared jumps is equivalent to almost sure continuity of the c\`adl\`ag paths.
+\end{proof}
+
+The continuity test also has a countable form. For every bounded open interval $I$ with rational endpoints let $C_I(t)=\int_I C(t,k)\dd k$ and retain $D_I$ from Lemma~\ref{lem:supp}. A continuous calibration exists precisely when
+\[
+ \int_{(0,T]}\ind_{D_I}(t)\dd C_I(t)=0\qquad\text{for every such } I.
+\]
+Indeed, twice the displayed integral is $\cM((D_I\times I)\cap\Sp)$, and these rectangles cover $\MG$ without meeting $\MS$. Testing only open intervals of dates on which the gap persists would discard the rest of the closed sets $D_I$.
+
+\begin{corollary}\label{cor:equality}
+If $b$ is strictly increasing and the minimum in \eqref{eq:cost} is finite, a calibration attains it if and only if almost surely every jump spans a single gap. Among strong Markov martingales the minimizing law is then unique.
+\end{corollary}
+
+\begin{proof}
+If some support point lies strictly inside a jump segment, every gap it meets has width strictly smaller than the jump size. The preceding integral inequality is strict since the triangle is positive on the interior and $b(u)>0$ for $u>0$. Summing nonnegative differences proves the characterization. The property is equivalent to almost-continuity by \cite[Lemma 1.3]{LP}, so strong Markov uniqueness follows from \cite[Theorem 1.3]{LF}.
+\end{proof}
+
+
+\subsection{Direction of the forced crossings}
+For a bounded gap put $z(t,k)=(k-l(t,k))/g(t,k)$. The triangle also records direction. Let $H(t,l,r)$ be a nonnegative Borel function for $l<r$. For any calibration whose jumps span single gaps, the expected sum of $H(t,X_{t-},X_t)$ over upward jumps equals
+\begin{equation}\label{eq:up}
+ \int_{\MG} H(t,l,r)\,\frac{2-3z(t,k)}{g(t,k)^2}\,\cM(\dd t,\dd k).
+\end{equation}
+For downward jumps evaluate $H(t,X_t,X_{t-})$ and replace $2-3z$ by $3z-1$. In both formulas first use $H\wedge n$ on $|l|\vee|r|\le n$ and $g\ge1/n$, setting the integrand to zero elsewhere, then take the limit of the resulting integrals. This convention avoids any undefined signed integral. Indeed, dividing a jump triangle by $g^2$ gives density $2(1-z)$ on the unit interval for an upward jump and $2z$ for a downward jump. The means of $z$ are $1/3$ and $2/3$ respectively. Thus the two linear weights integrate to one in their own direction and zero in the other. For each truncation \eqref{eq:star} applies by the single-gap property, and monotone convergence on the jump sums justifies the limit.
+
+\section{Identifying the continuous clock}\label{sec:clock}
+
+Absolute continuity of an expected measure need not imply absolute continuity on individual paths. For instance a random translate of a singular measure on the circle can have Lebesgue expectation. We use the Markov property at stopping times to identify a derivative of the clock from both sides of a sampled date. The argument will also apply when the expected measure has a singular component.
+
+\subsection{A common conditional expectation at stopping times}
+For this section take $X=\low$ and use its usual natural filtration $(\cF_t)$. We need a version of the Markov property for a Borel functional of the future, with the same representing function for all bounded stopping times. We give details to account for augmentation of the filtration.
+
+\begin{lemma}\label{lem:future}
+For every bounded Borel $F$ of a time and a c\`adl\`ag path there is a Borel function $q_F$ such that for each stopping time $\tau\le T$,
+\begin{equation}\label{eq:future}
+ \E[F(\tau,(X_{\tau+s})_{s\ge0})\mid\cF_\tau]
+     =q_F(\tau,X_\tau)\quad\text{a.s.}
+\end{equation}
+The path is extended constantly past $T$.
+\end{lemma}
+
+\begin{proof}
+Fix $u>0$ and a bounded Lipschitz function $f$. For each deterministic $s<u$, conditional expectation of $f(X_u)$ given the raw past at $s$ has the form $f_s(X_s)$ with the same Lipschitz bound, by \cite[Theorem 1.5]{LP}. Clip $f_s$ to the range bounds of $f$. On a countable dense set of dates we may use these versions simultaneously. For any deterministic $s<u$ take a decreasing sequence $s_n\downarrow s$ from this set, with $s_n>s$. Reverse martingale convergence for the completed raw fields gives the conditional expectation given $\cF_s$. The difference $f_{s_n}(X_{s_n})-f_{s_n}(X_s)$ tends to zero by right continuity and the common Lipschitz bound. Thus a version at $s$ for the usual filtration is still a bounded Lipschitz function of $X_s$, given by the pointwise upper limit. Write it as $\bar f_s(X_s)$ and set $\bar f_u=f$.
+
+Approximate $\tau\wedge u$ from above by the least point $\tau_n$ of a nested dyadic grid on $[0,u]$ no earlier than $\tau\wedge u$. The conditional expectations at these simple stopping times are $\bar f_{\tau_n}(X_{\tau_n})$. The same argument and right continuity of the filtration identify the conditional expectation at $\tau\wedge u$ with
+\[
+ \left.\limsup_n\bar f_{d_n(t)}(x)\right|_{(t,x)=(\tau\wedge u,X_{\tau\wedge u})},
+\]
+where $d_n(t)$ rounds up to the grid. The function is Borel, independent of the choice of $\tau$. Restricting to $\{\tau<u\}$ gives the formula there with conditioning on $\cF_\tau$.
+
+A monotone class argument extends the assertion on $\{\tau<u\}$ to bounded Borel $f$. For products of functions of finitely many fixed future coordinates, condition backwards at their deterministic dates, splitting according to which dates exceed $\tau$. This proves the assertion for cylinder functions in $\tau,X_\tau$ and the coordinates $X_{u\vee\tau}$ for fixed rational $u$. These generate every Borel function in \eqref{eq:future}, since one recovers $X_{\tau+s}$ by rounding $\tau+s$ up to rational dates and using right continuity. A final bounded monotone class argument proves the lemma. In each passage upper limits of bounded representing functions give a single Borel choice for all stopping times.
+\end{proof}
+
+
+\subsection{Two ways of observing the same derivative}
+Set $D_t=t+A_t$. This is a continuous strictly increasing clock. We use its inverse together with the bounded ratio of a calendar interval to the corresponding clock interval.
+
+\begin{lemma}\label{lem:ratio}
+There is a Borel $q:\Sp\to[0,1]$ such that almost surely, as measures on $(0,T]$,
+\begin{equation}\label{eq:ratio}
+ \dd t=q(t,X_t)\dd D_t,\qquad \dd A_t=(1-q(t,X_t))\dd D_t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each path the inverse function $L:[0,D_T]\to[0,T]$ of $D$ is $1$-Lipschitz. At almost every $s$ it has a derivative and at $t=L(s)$,
+\begin{equation}\label{eq:Lprime}
+ L'(s)=\lim_{h\downarrow0}\frac{h}{D_t-D_{t-h}}
+      =\lim_{h\downarrow0}\frac{h}{D_{t+h}-D_t}.
+\end{equation}
+Only interior times are needed. These identities follow by taking the two difference quotients of $L$ at $s$ along the points $D_{t-h}$ and $D_{t+h}$. Denote the backward and forward upper limits along $h=1/n$ by $U^-$ and $U^+$, with value zero at endpoints. The backward one is measurable at each stopping time with respect to the past there.
+
+We detail why $U^+$ can be evaluated by one Borel functional of time and the future path. Choose a deterministic subsequence of dyadic partitions along which the realized quadratic variations with the last partial interval converge uniformly a.s.\ on $[0,T]$ to $[X]$. Such a subsequence exists by uniform convergence in probability of these sums for semimartingales. On this same event the sums restricted to \emph{any} interval $(t,u]$, using $t,u$ as extra partition points and starting at $X_t$, converge to $[X]_u-[X]_t$. Indeed, splitting the first cell introduces in absolute value at most
+\[
+ 2\sup_{\substack{0\le a\le b\le c\le T\\c-a\le\delta}}
+      |X_b-X_a|\,|X_c-X_b|,
+\]
+where $\delta$ is the mesh. This tends to zero for every c\`adl\`ag path. Otherwise take a subsequence of offending triples converging to one time and use the two one-sided limits and right continuity. At least one factor must tend to zero. The restricted sums use the original calendar grid and are Borel functions of $t,u$ and the path from $t$ onwards. Subtracting $\sum_{t<r\le u}|\Del X_r|^2$ gives the increment of $A$. The jump sum is Borel, for example by enumerating jumps larger than $1/n$ and passing to the limit. Taking defaults for failed limits gives the required bounded Borel functional for $U^+$. This simultaneous construction permits random starting times.
+
+For deterministic $s>0$ let $\tau_s=\inf\{t\le T:D_t\ge s\}\wedge T$, with $\inf\varnothing=\infty$. These are stopping times. Fubini and \eqref{eq:Lprime} give, for Lebesgue almost every $s$, $U^-_{\tau_s}=U^+_{\tau_s}$ almost surely, since both were set to zero at $T$. Apply Lemma~\ref{lem:future} to $U^+$. For these $s$,
+\[
+ U^-_{\tau_s}=\E[U^+_{\tau_s}\mid\cF_{\tau_s}]
+             =q(\tau_s,X_{\tau_s})\qquad\text{a.s.},
+\]
+with a single Borel $q$ clipped to $[0,1]$. Fubini again gives $L'(s)=q(L(s),X_{L(s)})$ almost everywhere on $(0,D_T)$ for almost every path. Integrating over $(D_a,D_b]$ gives $b-a$ by absolute continuity of $L$. Changing variables proves the first identity in \eqref{eq:ratio} and subtraction gives the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:clock}]
+For $\low$, integrate \eqref{eq:ratio} against nonnegative functions of $(t,\low_t)$ and take expectations. By \eqref{eq:star},
+\[
+ \cB=q\,\big(\cB+\cM\res\MS\big),\qquad
+ \cM\res\MS=(1-q)\,\big(\cB+\cM\res\MS\big).
+\]
+On $\{q>0\}$ the second measure has density $(1-q)/q$ with respect to $\cB$. On $\{q=0\}$ it is singular. Pathwise, \eqref{eq:ratio} gives exactly the same decomposition of $\dd A^\star$ relative to $\dd t$, with the singular part carried by $\{t:q(t,\low_t)=0\}$. The mean measure of this singular part in time and state is $\cM^\perp\res\MS$. The gap measure is entirely singular relative to $\cB$. This proves \eqref{eq:splitstar}.
+
+For any $X\in\calA$, the measure $\E\int\ind_{\{(t,X_t)\in\cdot\}}v_t\dd t$ is absolutely continuous with respect to $\cB$. By \eqref{eq:balance}, the sum of $\cJ_X$ and the mean measure of $\dd A^\perp$ therefore dominates $\cM^\perp$. Taking total masses proves \eqref{eq:joint} with the optimizer just identified.
+
+If $\cM\ll\cB$, this optimizer is continuous with $\dd[X]_t=a(t,X_t)\dd t$. On an extension take an independent Brownian motion $B$ and write $a_t=a(t,X_t)$. Then
+\[
+ W_t=\int_0^t\one{a_s>0}a_s^{-1/2}\dd X_s+
+     \int_0^t\one{a_s=0}\dd B_s
+\]
+is Brownian by its quadratic variation, with the first integrand defined as zero at $a_s=0$. This gives \eqref{eq:dupire}. Necessity follows from \eqref{eq:joint}, and \eqref{eq:balance} identifies any Borel state-dependent rate by uniqueness of the Radon--Nikodym derivative.
+\end{proof}
+
+
+\begin{corollary}\label{cor:ordinary}
+Suppose $\mu_t(\dd k)=p(t,k)\dd k$ for almost every $t$. A local volatility calibration \eqref{eq:dupire} exists if and only if
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $t\mapsto C(t,k)$ is absolutely continuous for almost every $k$, and
+ \item $\partial_t C=0$ almost everywhere on $\{p=0\}$ in time and strike.
+\end{enumerate}
+In that case $a=2\partial_t C/p$ where $p>0$, up to null sets. For a positive price the squared relative volatility is $a(t,k)/k^2$.
+\end{corollary}
+
+\begin{proof}
+Absolute continuity of $\cM$ with respect to $\dd t\dd k$ is equivalent to (i) by disintegration, or by testing the density on all time intervals with rational endpoints and then using continuity. Its density is then $2\partial_t C$. Condition (ii) gives precisely the remaining requirement for $\cM\ll\cB$.
+\end{proof}
+
+\section{Which local variance rates remain possible with jumps?}\label{sec:range}
+
+The use of local jump models to fit option prices has a long history, including the local L\'evy models of Carr, Geman, Madan and Yor \cite{CGMY}. We ask which part of a given surface can be assigned to continuous variation if the jump law is free. When jumps are allowed, the rate in \eqref{eq:dupire} is generally an upper bound. We determine the entire set of possible state-dependent rates under additional regularity on the surface. The argument uses the shape of a single jump triangle. The jump mechanism is unrestricted in the necessity statement. For sufficiency it is enough to use symmetric jumps smaller than any given positive bound.
+
+Throughout this section assume $\int x^2\mu_T(\dd x)<\infty$. For $t>0$ assume $\mu_t$ has a density $p(t,x)$ supported in the sense of full mass on an open interval $I$, possibly unbounded, with $p$ strictly positive and jointly continuous on $(0,T]\times I$. Extend $p$ by zero outside $I$. Suppose
+\begin{equation}\label{eq:regular}
+ \cM(\dd t,\dd x)=a(t,x)p(t,x)\dd t\dd x,\qquad
+ 0\le a(t,x)\le K(1+x^2)
+\end{equation}
+for some finite $K$. Call a nonnegative Borel function $c$ feasible if a calibrated martingale has
+\[
+ \dd[X]^c_t=c(t,X_{t-})\dd t .
+\]
+Here the superscript on $[X]^c$ always denotes its continuous part. We identify rates up to $\cB$-null sets.
+
+\begin{theorem}\label{th:range}
+A rate $c$ is feasible if and only if $c\le a$ almost everywhere for $\cB$ and the residual
+\begin{equation}\label{eq:resid}
+ R(t,k)=(a(t,k)-c(t,k))p(t,k)
+\end{equation}
+has, for almost every $t$, a lower semicontinuous version in $k\in I$ with respect to Lebesgue measure. For each feasible $c$ and each $\eta>0$ there is a calibration with that rate and with predictable jump compensator $K_{t,X_{t-}}(\dd z)\dd t$, where $K_{t,x}$ is symmetric, supported on $0<|z|<\eta$ in the sense of full measure, and
+\begin{equation}\label{eq:Kbound}
+ \int z^2 K_{t,x}(\dd z)\le 1+K(1+x^2).
+\end{equation}
+\end{theorem}
+
+For instance, on a Black--Scholes surface with variance parameter $\sigma^2>0$, $I=(0,\infty)$ and $a(t,k)=\sigma^2 k^2$. The feasible fractions $c/a$ are exactly the $[0,1]$-valued functions admitting an upper semicontinuous version in strike at almost every time. This follows by dividing \eqref{eq:resid} by the positive continuous function $ap$ at each date. Every time-dependent fraction is possible, including zero. In contrast, setting $c=0$ on a relatively closed nowhere dense set of strikes of positive length and $c=a$ elsewhere is impossible. Its residual vanishes on a dense open set, so any nonnegative lower semicontinuous version must vanish everywhere.
+
+\subsection{Necessity}
+Apply Proposition~\ref{prop:balance} to obtain $c\,\cB\le\cM$ and $\cJ_X(\dd t,\dd k)=R(t,k)\dd t\dd k$. The finite measure
+\[
+ N(\dd t,\dd x,\dd y)=\E\sum_{\Del X_s\ne0}|\Del X_s|^2
+           \delta_{(s,X_{s-},X_s)}(\dd t,\dd x,\dd y)
+\]
+has the same time marginal as $\cJ_X$, by the mass of each triangle. Thus $N=\dd t\,N_t(\dd x,\dd y)$ with finite kernels for almost all $t$. A version of the residual in strike is
+\begin{equation}\label{eq:lsc}
+ k\longmapsto\int_{x\ne y}\frac{j(x,y;k)}{(y-x)^2}\,N_t(\dd x,\dd y).
+\end{equation}
+Each integrand is lower semicontinuous, including at both endpoints by the open interval convention. Fatou's lemma proves necessity.
+
+
+\subsection{Writing the residual as a sum of symmetric jump contributions}
+For $h>0$ let $T_h(u)=(h-|u|)^+/h^2$, a probability density. Convolution below acts on the space variable alone.
+
+\begin{lemma}\label{lem:tents}
+Under the conditions on $c$ in Theorem~\ref{th:range} there are numbers $0<h_n<\min(\eta,1/2)$ and nonnegative Borel functions $w_n$ vanishing outside $(0,T]\times I$ such that
+\begin{align}
+ R(t,k)&=\sum_{n\ge1}(T_{h_n}*w_n)(t,k)
+       &&\dd t\dd k\text{-a.e.},\label{eq:tents}\\
+ \sum_{n\ge1}w_n(t,x)&\le [1+K(1+x^2)]p(t,x)
+       &&\text{at every }(t,x).\label{eq:tentsum}
+\end{align}
+If $w_n(t,x)>0$, both $x-h_n$ and $x+h_n$ lie in $I$.
+\end{lemma}
+
+\begin{proof}
+Replace $c$ by $c\wedge a$, which only changes the rate on a $\cB$-null set. We first construct nonnegative approximations $f_n$, increasing to $R$ almost everywhere, with uniform spatial Lipschitz bounds for each $n$. Let
+\[
+ I_n=\{x\in I:|x|<n,\ \operatorname{dist}(x,I^c)>1/n\},
+ \qquad
+ r_n(t,x)=\mathop{\mathrm{ess\,inf}}_{y\in I}
+           \big(R(t,y)+n|x-y|\big).
+\]
+Use distance $+\infty$ to the empty set. The essential infimum is with respect to Lebesgue measure. It is Borel by testing whether the sublevel sets have positive length, and is $n$-Lipschitz in $x$. Put $f_0=0$ and
+\[
+ f_n(t,x)=\one{t\ge1/n}\min\{n,\ n\operatorname{dist}(x,I_n^c),\ r_n(t,x)\}.
+\]
+These functions are nondecreasing in $n$. On $I$ the upper bound $R(t,y)\le K(1+y^2)p(t,y)$ and continuity of the bound give $r_n(t,x)\le K(1+x^2)p(t,x)$ by considering $y$ arbitrarily near $x$. At every Lebesgue point of $R(t,\cdot)$ in $I$, $r_n(t,x)\le R(t,x)$ by the same argument using points of approximate continuity. For each section with a lower semicontinuous version, take that version nonnegative. At every point where it agrees with $R$, its lower bound on a neighborhood gives $\liminf_n r_n(t,x)\ge R(t,x)$, since the term $n|x-y|$ excludes the complement in the limit. This proves $f_n\uparrow R$ almost everywhere without having to choose the sectional versions jointly.
+
+Inductively let $P_0=0$ and suppose $P_{n-1}\le f_{n-1}$ is a finite sum of the proposed convolutions, with a finite uniform spatial Lipschitz constant. The nonnegative difference $d_n=f_n-P_{n-1}$ has a finite spatial Lipschitz bound $L_n\ge1$. On the compact set $[1/n,T]\times\overline I_n$ let $m_n$ be the positive minimum of $p$, taking $m_n=1$ if the set is empty. Choose
+\[
+ 0<h_n<\min(\eta,1/2,1/(2n)),\qquad 2L_nh_n\le2^{-n}m_n,
+ \qquad w_n=(d_n-L_nh_n)^+ .
+\]
+For $|x-k|\le h_n$, the Lipschitz bound gives
+\[
+ d_n(t,k)-2L_nh_n\le w_n(t,x)\le d_n(t,k).
+\]
+Consequently $P_n=P_{n-1}+T_{h_n}*w_n\le f_n$, and
+\[
+ 0\le f_n-P_n\le 2^{-n}p.
+\]
+Outside the specified compact set the difference is zero, by $0\le P_n\le f_n$. The bound on $h_n$ keeps the shifted points in $I$, and the convolution retains a finite Lipschitz bound. The error tends to zero, proving \eqref{eq:tents}. Finally,
+\[
+ w_n\le f_n-f_{n-1}+(f_{n-1}-P_{n-1}).
+\]
+Summation proves \eqref{eq:tentsum}, since $\sum_{n\ge1}2^{-n}=1$ and $f_n\le K(1+x^2)p$.
+\end{proof}
+
+\subsection{Realization by a martingale}
+\begin{proof}[Proof of sufficiency in Theorem~\ref{th:range}]
+Set $c=0$ off $I$ and use $c\wedge a$ on $I$. At positive times and for $x\in I$ put
+\[
+ K_{t,x}(\dd z)=\sum_{n\ge1}\frac{w_n(t,x)}{2h_n^2p(t,x)}
+             (\delta_{h_n}+\delta_{-h_n})(\dd z)
+\]
+and use zero otherwise. This is a Borel L\'evy kernel satisfying \eqref{eq:Kbound}. For almost every $(t,k)$ we have
+\begin{equation}\label{eq:jumpkernel}
+ \int p(t,x)\int j(x,x+z;k)K_{t,x}(\dd z)\dd x=R(t,k).
+\end{equation}
+Indeed the two translations give the two halves of $T_{h_n}$, with only the immaterial point $x=k$ missing in the spatial integration. This is \eqref{eq:tents}.
+
+For smooth compactly supported $f$ define
+\[
+ \mathcal L_t f(x)=\tfrac12 c(t,x)f''(x)+
+ \int\big(f(x+z)-f(x)-zf'(x)\big)K_{t,x}(\dd z).
+\]
+The second-order remainder is $\frac12\int f''(k)j(x,x+z;k)\dd k$. Using \eqref{eq:jumpkernel} and \eqref{eq:regular}, for $s<t$ we find
+\begin{align*}
+ \int_s^t\int\mathcal L_u f(x)\mu_u(\dd x)\dd u
+ &=\tfrac12\int_{(s,t]\times\R}f''(k)\cM(\dd u,\dd k)\\
+ &=\int f(x)(\mu_t-\mu_s)(\dd x).
+\end{align*}
+The last line follows from the call representation of $f$ by its second derivative. All the integrals converge absolutely by \eqref{eq:Kbound} and the uniform second moment bound. Thus the marginals solve the nonlocal forward equation, including from the possibly singular initial law.
+
+
+Extend the curve constantly after $T$ and the generator by zero. With truncation radius $1/2$, all jumps are small, the drift is zero and the sum of the diffusion coefficient in the generator and the small jump second moment is bounded by a constant times $1+x^2$. In particular conditions (1.13) and (1.17) of R\"ockner, Xie and Zhang \cite{RXZ} hold, and the preceding computation applies to all $C_c^2$ tests. Their Theorem~1.5 gives a c\`adl\`ag solution of the martingale problem with exactly these marginals. The characterization by test functions \cite[Theorem II.2.42]{JS} gives the continuous quadratic variation rate $c(t,X_{t-})$ and compensator $K_{t,X_{t-}}(\dd z)\dd t$. To pass to bounded $C^2$ tests with bounded derivatives, multiply by cutoffs equal to one on $[-n,n]$ with uniformly bounded first and second derivatives. Dominated convergence applies to the generators by \eqref{eq:Kbound} and the given marginal second moments. A continuous truncation equal to the identity on $[-1/2,1/2]$ gives the same generator. Replacing $X_t$ by $X_{t-}$ in time integrals does not change them.
+
+There is no large jump term or uncompensated drift. The resulting local martingale is a true square-integrable martingale since its initial law has finite second moment and
+\[
+ \E\int_0^T\left(c(t,X_{t-})+\int z^2 K_{t,X_{t-}}(\dd z)\right)\dd t<\infty
+\]
+by the same bounds. This proves sufficiency.
+\end{proof}
+
+\section{Examples and limits of the conclusions}
+
+\begin{example}[A moving gap]\label{ex:moving}
+Let $\mu_0=\delta_0$ and $\mu_t=(\delta_{-t}+\delta_t)/2$ for $0<t\le T$. Here $2\partial_t C(t,k)=\one{|k|<t}$ for almost every $(t,k)$. Every part of $\cM$ lies in a gap of width $2t$. It follows that the minimum expected sum of $p$th powers of jump sizes is
+\[
+ \int_0^T(2t)^{p-1}\dd t=2^{p-1}T^p/p\qquad(p\ge2).
+\]
+The upward and downward expected jump counts in $(s,T]$ for $s>0$ are both $\frac14\log(T/s)$ by \eqref{eq:up}. In particular a finite second moment of the terminal price does not ensure finite expected jump count.
+\end{example}
+
+\begin{example}[Continuous prices without an ordinary local volatility]
+On $[0,1]$ take $\mu_t=N(0,F(t))$, where $F$ is the Cantor function, interpreting zero variance as a point mass. Brownian motion on the deterministic clock $F$ is a calibration. Its continuous variance is carried by the Cantor set. Proposition~\ref{prop:balance} gives $\cM(\dd t,\dd k)=\mu_t(\dd k)\dd F(t)$, so $\cM(\MG)=0$ but $\cM^\perp(\Sp)=1$. A time derivative of calls taken only at Lebesgue almost every date would miss all this variation. The same distinction holds for the strictly increasing clock $t+F(t)$, with an additional ordinary variance rate of one.
+\end{example}
+
+\begin{example}[Why the exponent starts at two]\label{ex:small}
+For $0\le t\le1$ assign mass $1/2-t/4$ to zero, $1/4$ to each of $-1,1$ and $t/8$ to each of $-2,2$. One calibration leaves the particles at $\pm1$ fixed. Conditional on starting at zero it keeps the price there forever with probability $1/2$ and otherwise jumps once at a uniform date to a fair choice of $\pm2$, then stays there. The independent sign has conditional mean zero, so this is a martingale in its natural filtration. Its expected sum of $p$th powers is $2^{p-2}$. By contrast, $\low$ can only make unit jumps at positive times. The support consists of five points, and $\cM$ gives their vertical lines zero mass by \eqref{eq:M}. Thus \eqref{eq:criterion} gives expected jump count one for $\low$, using the increase of one in the second moment. Its cost is one at every positive exponent. For $0<p<2$ the single-jump construction is strictly cheaper.
+\end{example}
+
+\begin{thebibliography}{99}
+\bibitem{BPS} M. Beiglb\"ock, G. Pammer and W. Schachermayer, From Bachelier to Dupire via optimal transport, \emph{Finance Stoch.} \textbf{26} (2022), 59--84.
+\bibitem{BRS} V.~I. Bogachev, M. R\"ockner and S.~V. Shaposhnikov, On the Ambrosio--Figalli--Trevisan superposition principle for probability solutions to Fokker--Planck--Kolmogorov equations, \href{https://arxiv.org/abs/1903.10834}{arXiv:1903.10834}.
+\bibitem{CGMY} P. Carr, H. Geman, D.~B. Madan and M. Yor, From local volatility to local L\'evy models, \emph{Quant. Finance} \textbf{4} (2004), 581--588.
+\bibitem{D} B. Dupire, Pricing with a smile, \emph{Risk} \textbf{7} (1994), no.~1, 18--20.
+\bibitem{JS} J. Jacod and A.~N. Shiryaev, \emph{Limit Theorems for Stochastic Processes}, 2nd ed., Springer, Berlin, 2003.
+\bibitem{LF} G. Lowther, Fitting martingales to given marginals, \href{https://arxiv.org/abs/0808.2319}{arXiv:0808.2319}.
+\bibitem{LP} G. Lowther, Properties of expectations of functions of martingale diffusions, \href{https://arxiv.org/abs/0801.0330}{arXiv:0801.0330}.
+\bibitem{MF} MathFinLib, \href{https://github.com/formal-applied-math/mathfinlib/blob/main/docs/open-problems.md}{Open problems in mathematical finance, earlier survey}, entries D1, D4 and D5, accessed December 22, 2026.
+\bibitem{RXZ} M. R\"ockner, L. Xie and X. Zhang, Superposition principle for non-local Fokker--Planck operators, \href{https://arxiv.org/abs/1910.11022}{arXiv:1910.11022}.
+\end{thebibliography}
+\end{document}
